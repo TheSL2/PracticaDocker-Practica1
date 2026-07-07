@@ -3,7 +3,8 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -14,9 +15,14 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // Forzar HTTPS si estamos en producción
-        if (config('app.env') === 'production') {
-            URL::forceScheme('https');
+        if (config('app.debug')) {
+            DB::listen(function ($query) {
+                Log::channel('daily')->info('SQL Query', [
+                    'sql'      => $query->sql,
+                    'bindings' => $query->bindings,
+                    'time'     => $query->time . 'ms',
+                ]);
+            });
         }
     }
 }
