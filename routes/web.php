@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ComentarioController;
 use App\Http\Controllers\PerfilController;
+use App\Http\Controllers\AuthController;
 
 
 Route::get('/comentarios', [ComentarioController::class, 'index']);
@@ -21,4 +22,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/perfil/2fa/enable', [PerfilController::class, 'enable'])->name('2fa.enable');
     Route::post('/perfil/2fa/disable', [PerfilController::class, 'disable'])->name('2fa.disable');
     Route::get('/perfil/2fa/qr', [PerfilController::class, 'qr'])->name('2fa.qr');
+});
+
+Route::middleware('throttle:login')->group(function () {
+    Route::post('/login', [AuthController::class, 'login']);
 });
