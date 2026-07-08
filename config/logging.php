@@ -52,6 +52,31 @@ return [
 
     'channels' => [
 
+        'security' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/security/security.log'),
+            'level' => 'info',
+            'days' => 90,
+            'formatter' => Monolog\Formatter\JsonFormatter::class,
+        ],
+
+        'audit' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/audit/audit.log'),
+            'level' => 'info',
+            'days' => 365,
+            'formatter' => Monolog\Formatter\JsonFormatter::class,
+        ],
+        
+        //'critical' => [
+        //    'driver'   => 'slack',
+        //    'url'      => env('SLACK_WEBHOOK_URL'),
+        //    'username' => 'Laravel Security Bot',
+        //    'emoji'    => ':warning:',
+        //    'level'    => 'critical',
+        //],
+
+
         'stack' => [
             'driver' => 'stack',
             'channels' => explode(',', (string) env('LOG_STACK', 'single')),
