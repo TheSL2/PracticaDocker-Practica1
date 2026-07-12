@@ -1,0 +1,18 @@
+FROM php:8.2-fpm
+
+WORKDIR /var/www
+
+# Instalar dependencias del sistema y de desarrollo juntas
+RUN apt-get update && apt-get install -y \
+    git curl libpng-dev libonig-dev libxml2-dev zip unzip
+
+# Instalar extensiones de PHP
+RUN docker-php-ext-install pdo_mysql mbstring gd
+
+# Instalar Composer directamente en la imagen de desarrollo
+COPY --from=composer:2.7 /usr/bin/composer /usr/bin/composer
+
+COPY . .
+
+EXPOSE 9000
+CMD ["php-fpm"]
